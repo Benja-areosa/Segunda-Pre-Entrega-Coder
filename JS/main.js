@@ -1,32 +1,54 @@
-const totalTicket = parseFloat(prompt('Total del ticket: '));
+let totalTicket;
+let esTicketInvalido;
+
+do {
+    totalTicket = parseFloat(prompt('Total del ticket: '));
+    esTicketInvalido = totalTicket <= 0 || isNaN(totalTicket);
+
+    if (esTicketInvalido) {
+        alert('Por favor, ingrese un monto válido (mayor que 0).');
+    }
+} while (esTicketInvalido);
+
+
 let amigos;
-let esInválido;    
+let esInvalido;    
 
 do {
     amigos = parseInt(prompt('Cantidad de amigos: '));
-    esInválido = amigos <= 0 || isNaN(amigos);  
+    esInvalido = amigos <= 0 || isNaN(amigos);  
 
-    if (esInválido) {
+    if (esInvalido) {
         alert('Por favor, ingrese un número válido de amigos (mayor que 0).');
     }
-} while (esInválido);
+} while (esInvalido);
 
-const montoPorPersona = totalTicket / amigos;
+const montoPorPersona = parseFloat((totalTicket / amigos).toFixed(2));
 
-console.log(totalTicket);
-console.log(amigos);
-console.log(montoPorPersona);
+alert('Total del ticket: $' + totalTicket.toFixed(2) + ' entre ' + amigos + ' amigos.\nCada uno debe poner: $' + montoPorPersona.toFixed(2));
 
 for (let i = 1; i <= amigos; i++) {
-    const loQuePuso = parseFloat(prompt(`Amigo ${i}:  ¿Cuánto puso?`));
+    const nombreAmigo = prompt(`Amigo ${i}, ¿cuál es tu nombre?`);
+
+    let loQuePuso;
+    let esMontoInvalido;
+
+    do {
+        loQuePuso = parseFloat(prompt(`${nombreAmigo}, ¿cuánto pusiste?`));
+        esMontoInvalido = loQuePuso < 0 || isNaN(loQuePuso);
+
+    if (esMontoInvalido) {
+        alert('Por favor, ingrese un monto válido (mayor o igual a 0).');   
+    }
+    } while (esMontoInvalido);
 
     if (loQuePuso < montoPorPersona) {
-        console.log(`Amigo ${i} puso menos de lo que le correspondía. Le falta: ${montoPorPersona - loQuePuso}`);
+        console.log(`${nombreAmigo} puso menos de lo que le correspondía. Le falta: $${(montoPorPersona - loQuePuso).toFixed(2)}`);
     }
     else if (loQuePuso > montoPorPersona) {
-        console.log(`Amigo ${i} puso más de lo que le correspondía. Le sobra: ${loQuePuso - montoPorPersona}`);
+        console.log(`${nombreAmigo} puso más de lo que le correspondía. Le sobra: $${(loQuePuso - montoPorPersona).toFixed(2)}`);
     }
     else {
-        console.log(`Amigo ${i} puso exactamente lo que le correspondía. ¡Gracias!`);
+        console.log(`${nombreAmigo} puso exactamente lo que le correspondía. ¡Gracias!`);
     }
 }
